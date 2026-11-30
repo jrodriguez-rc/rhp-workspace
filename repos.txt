@@ -44,3 +44,6 @@ rhp-ui-schedule                  git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-sc
 rhp-ui-scheduleadvanceapp        git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-scheduleadvanceapp.git
 rhp-ui-schedulecalendar          git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-schedulecalendar.git
 rhp-ui-servicerequest            git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-servicerequest.git
+
+# Bruno
+bruno-vidal-api                  git@github.com:jrodriguez-rc/bruno-vidal-api.git
