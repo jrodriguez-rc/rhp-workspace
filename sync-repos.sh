@@ -20,7 +20,7 @@ CLONE_ONLY=0
 
 cloned=() updated=() uptodate=() skipped=() failed=()
 
-while read -r dir url _; do
+while read -r dir url _ || [[ -n "${dir:-}" ]]; do
   [[ -z "${dir:-}" || "$dir" == \#* ]] && continue
   path="$ROOT/$dir"
 
