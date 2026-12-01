@@ -215,6 +215,12 @@ repositorio raíz y no figura en `repos.txt`.
 | [`VIDALIntegrated-RESTIntegrationGuide.pdf`](vidal-docs/VIDALIntegrated-RESTIntegrationGuide.pdf) | Español, 18/06/2025 | **Guía de referencia.** Guía de integración de los servicios web REST de ViDAL Vademecum Integrated: conceptos (VMP, producto, presentación, UCD), búsqueda de medicamentos, documentación e información estructurada, codificación de patologías y alergias, Módulo de Apoyo a la Decisión (alertas XML/HTML), alternativas por VMP y ATC, WADL/XSD y anexos de actualización incremental y carga del catálogo hospitalario. |
 | [`VIDAL Integrated - REST Integration Guide.pdf`](<vidal-docs/VIDAL Integrated - REST Integration Guide.pdf>) | Inglés, 03/06/2024 | Versión original e internacional de la guía anterior, con el mismo contenido salvo los recursos y anexos. |
 | [`Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf`](vidal-docs/Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf) | Español, 21/11/2022 | Datos locales de España de precios, financiación y prescripción: modelo de datos de las tablas `efects`, `financing_data` y `prices`, y los servicios web para consultarlas y obtener actualizaciones incrementales (`getTableData_new`, `SearchUpdatesTable`, `getLastDataByDate` y sus variantes `*All`). |
+| [`Vidal_Vademecum_WebServices_documentacion_es.pdf`](vidal-docs/Vidal_Vademecum_WebServices_documentacion_es.pdf) | Español, 06/11/2023 | Extracciones XML/JSON/CSV de la base de conocimiento completa de ViDAL Vademecum por país: modelo de datos y descripción de todas sus tablas, y los mismos servicios web que la guía anterior. |
+
+Los servicios web de las dos guías `Vidal_Vademecum_WebServices_*` se sirven desde subdominios
+distintos, y el parámetro `c` debe ir con el suyo: `wsdata.vademecum.es` con `c=es` para la base
+de conocimiento, y `wsvademecum.vademecum.es` con `c=ws_custom` para los datos locales de precios,
+financiación y prescripción.
 
 La colección de Bruno para probar estas APIs está en el repositorio `bruno-vidal-api`.
 

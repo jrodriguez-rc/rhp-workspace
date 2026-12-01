@@ -48,7 +48,17 @@ documentación de [`vidal-docs/`](vidal-docs/) en lugar de deducir el comportami
 | `VIDALIntegrated-RESTIntegrationGuide.pdf` | **Referencia principal** (español, 18/06/2025). API REST: medicamentos (VMP, producto, presentación, UCD), documentación e información estructurada, codificación de patologías y alergias, Módulo de Apoyo a la Decisión (alertas), alternativas por VMP/ATC, WADL/XSD y actualizaciones incrementales. |
 | `VIDAL Integrated - REST Integration Guide.pdf` | Original internacional en inglés (03/06/2024) de la guía anterior. Si las dos difieren, manda la más reciente (hoy, la española). |
 | `Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf` | Datos locales de España de precios, financiación y prescripción (tablas `efects`, `financing_data`, `prices`) y sus servicios web de consulta y actualización incremental (`getTableData_new`, `SearchUpdatesTable`, `getLastDataByDate` y variantes `*All`). |
+| `Vidal_Vademecum_WebServices_documentacion_es.pdf` | Base de conocimiento completa por país en extracciones XML/JSON/CSV (06/11/2023): modelo de datos y descripción de todas sus tablas (`cim10`, `commonnamegroup`, `galenicform`, `indicationgroup`…) y los mismos servicios web que la guía `ws_custom`. |
 
+- Los servicios web de las dos guías `Vidal_Vademecum_WebServices_*` son dos fuentes distintas, y
+  cada valor del parámetro `c` solo funciona con su subdominio (verificado contra la API; las
+  guías no lo dicen):
+  - `https://wsdata.vademecum.es` con `c=es` (código de país): base de conocimiento clínica.
+  - `https://wsvademecum.vademecum.es` con `c=ws_custom`: datos locales de precios, financiación
+    y prescripción (`prices`, `financing_data`, `efects` y `bifimed`, esta última sin documentar).
+
+  Si se cruzan `c` y subdominio, la API responde con un error del parámetro `c`. Si se pide una
+  tabla del otro servicio, responde con un error de `tableName`.
 - Son PDF: léelos con `pdftotext -layout <fichero> -` (de `poppler-utils`); el índice está en las
   primeras páginas, así que lee primero `-l 4` y luego solo las páginas de la sección necesaria
   (`-f <inicio> -l <fin>`).
