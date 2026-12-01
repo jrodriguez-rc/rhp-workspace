@@ -12,18 +12,73 @@ Este repositorio **no contiene el código** de los proyectos: solo el maestro de
 | [`sync-repos.sh`](sync-repos.sh) | Script de sincronización para Linux, macOS y WSL. |
 | [`sync-repos.ps1`](sync-repos.ps1) | Script de sincronización para Windows (PowerShell). |
 | [`launchpad/`](launchpad/) | Launchpad Fiori local con todas las aplicaciones `rhp-ui-*`; ver su [`README.md`](launchpad/README.md). |
+| [`vidal-docs/`](vidal-docs/) | Documentación de las APIs de ViDAL Vademecum en PDF; ver [Documentación de ViDAL Vademecum](#documentación-de-vidal-vademecum). |
 | [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA al trabajar en el workspace. |
 | [`.gitignore`](.gitignore) | Excluye los repositorios clonados y el fichero `.env`. |
 
 ## Requisitos
 
-- `git`
-- Acceso por SSH a la organización `RESULTO-CONSULTORIA-SL` en GitHub (clave SSH configurada en tu cuenta).
+| Herramienta | Para qué | Obligatoria |
+|---|---|---|
+| `git` y clave SSH | Clonar y sincronizar los repositorios. | Sí |
+| Node.js 22.15 o superior | Arrancar el [`launchpad/`](launchpad/) y trabajar en las aplicaciones `rhp-ui-*`. | Para desarrollo UI |
+| Poppler (`pdftotext`, `pdftoppm`) | Que los agentes de IA puedan leer los PDF de [`vidal-docs/`](vidal-docs/). | Para agentes |
+| Bruno | Abrir la colección de peticiones de `bruno-vidal-api`. | Opcional |
 
-Puedes comprobar el acceso con:
+Además necesitas acceso por SSH a la organización `RESULTO-CONSULTORIA-SL` en GitHub, con tu clave
+SSH pública dada de alta en tu cuenta. Puedes comprobar el acceso con:
 
 ```bash
 ssh -T git@github.com
+```
+
+### Linux / WSL
+
+Con Debian o Ubuntu (también dentro de WSL):
+
+```bash
+sudo apt-get update
+sudo apt-get install git openssh-client poppler-utils
+```
+
+Para Node.js, instala la versión LTS con [nvm](https://github.com/nvm-sh/nvm) (las versiones de
+`apt` suelen ser antiguas):
+
+```bash
+nvm install --lts
+```
+
+Bruno se instala con `snap` o con el paquete `.deb` de [usebruno.com](https://www.usebruno.com/downloads):
+
+```bash
+sudo snap install bruno
+```
+
+Si no tienes clave SSH, genérala y añade la pública (`~/.ssh/id_ed25519.pub`) a tu cuenta de GitHub:
+
+```bash
+ssh-keygen -t ed25519 -C "tu-email@resultoconsultoria.com"
+```
+
+### Windows
+
+Desde PowerShell, con `winget`:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id oschwartz10612.Poppler -e
+winget install --id Bruno.Bruno -e
+```
+
+Abre una terminal nueva tras instalarlos para que se actualice el `PATH`, y comprueba que
+`git --version`, `node --version` y `pdftotext -v` responden.
+
+Si no tienes clave SSH, genérala desde PowerShell y añade la pública
+(`%USERPROFILE%\.ssh\id_ed25519.pub`) a tu cuenta de GitHub:
+
+```powershell
+ssh-keygen -t ed25519 -C "tu-email@resultoconsultoria.com"
 ```
 
 ## Puesta en marcha
@@ -109,6 +164,20 @@ Los repositorios están agrupados en:
 1. Elimina su línea de `repos.txt` y su entrada del `.gitignore`.
 2. Borra el directorio local si ya no lo necesitas.
 3. Haz commit de los cambios.
+
+## Documentación de ViDAL Vademecum
+
+[`vidal-docs/`](vidal-docs/) recoge la documentación de los servicios web y APIs de ViDAL
+Vademecum que usa RHP. **No es un repositorio independiente**: se versiona directamente en este
+repositorio raíz y no figura en `repos.txt`.
+
+| Fichero | Idioma y versión | Contenido |
+|---|---|---|
+| [`VIDALIntegrated-RESTIntegrationGuide.pdf`](vidal-docs/VIDALIntegrated-RESTIntegrationGuide.pdf) | Español, 18/06/2025 | **Guía de referencia.** Guía de integración de los servicios web REST de ViDAL Vademecum Integrated: conceptos (VMP, producto, presentación, UCD), búsqueda de medicamentos, documentación e información estructurada, codificación de patologías y alergias, Módulo de Apoyo a la Decisión (alertas XML/HTML), alternativas por VMP y ATC, WADL/XSD y anexos de actualización incremental y carga del catálogo hospitalario. |
+| [`VIDAL Integrated - REST Integration Guide.pdf`](<vidal-docs/VIDAL Integrated - REST Integration Guide.pdf>) | Inglés, 03/06/2024 | Versión original e internacional de la guía anterior, con el mismo contenido salvo los recursos y anexos. |
+| [`Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf`](vidal-docs/Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf) | Español, 21/11/2022 | Datos locales de España de precios, financiación y prescripción: modelo de datos de las tablas `efects`, `financing_data` y `prices`, y los servicios web para consultarlas y obtener actualizaciones incrementales (`getTableData_new`, `SearchUpdatesTable`, `getLastDataByDate` y sus variantes `*All`). |
+
+La colección de Bruno para probar estas APIs está en el repositorio `bruno-vidal-api`.
 
 ## Configuración local
 

@@ -10,7 +10,11 @@ para sincronizarlos; el código vive en los subdirectorios.
   historial, y está excluido en el `.gitignore` del workspace. Los cambios en su código se
   commitean **dentro de ese repositorio**, nunca en el raíz.
 - El repositorio raíz solo versiona `repos.txt`, los scripts `sync-repos.*`, el `README.md`,
-  este fichero, el `.gitignore` y el launchpad local (`launchpad/`).
+  este fichero, el `.gitignore`, el launchpad local (`launchpad/`) y la documentación de ViDAL
+  Vademecum (`vidal-docs/`).
+- [`vidal-docs/`](vidal-docs/) **no es un repositorio**: es un directorio del raíz con la
+  documentación en PDF de las APIs de ViDAL Vademecum. No figura en `repos.txt` y sus cambios se
+  commitean en el repositorio raíz. Ver [Integración con ViDAL Vademecum](#integración-con-vidal-vademecum).
 - [`launchpad/`](launchpad/) no es un repositorio: es un sandbox de Fiori launchpad que sirve
   todas las aplicaciones `rhp-ui-*` desde su código local. Su configuración UI5 (`ui5*.yaml`) se
   genera con `generate.js` a partir de `repos.txt` y de los inbounds de cada `manifest.json`: no
@@ -33,6 +37,23 @@ para sincronizarlos; el código vive en los subdirectorios.
   adelantado: solo llega cuando se lee un fichero de ese repositorio. Si la tarea cae en un
   repositorio con `AGENTS.md`, **léelo explícitamente antes de empezar** y aplica sus reglas
   dentro de ese repositorio.
+
+## Integración con ViDAL Vademecum
+
+Antes de desarrollar, revisar o analizar cualquier integración con ViDAL Vademecum, consulta la
+documentación de [`vidal-docs/`](vidal-docs/) en lugar de deducir el comportamiento de las APIs:
+
+| Fichero | Úsalo para |
+|---|---|
+| `VIDALIntegrated-RESTIntegrationGuide.pdf` | **Referencia principal** (español, 18/06/2025). API REST: medicamentos (VMP, producto, presentación, UCD), documentación e información estructurada, codificación de patologías y alergias, Módulo de Apoyo a la Decisión (alertas), alternativas por VMP/ATC, WADL/XSD y actualizaciones incrementales. |
+| `VIDAL Integrated - REST Integration Guide.pdf` | Original internacional en inglés (03/06/2024) de la guía anterior. Si las dos difieren, manda la más reciente (hoy, la española). |
+| `Vidal_Vademecum_WebServices_documentacion_ws_custom.pdf` | Datos locales de España de precios, financiación y prescripción (tablas `efects`, `financing_data`, `prices`) y sus servicios web de consulta y actualización incremental (`getTableData_new`, `SearchUpdatesTable`, `getLastDataByDate` y variantes `*All`). |
+
+- Son PDF: léelos con `pdftotext -layout <fichero> -` (de `poppler-utils`); el índice está en las
+  primeras páginas, así que lee primero `-l 4` y luego solo las páginas de la sección necesaria
+  (`-f <inicio> -l <fin>`).
+- Las peticiones de ejemplo para probar las APIs están en la colección de Bruno de
+  `bruno-vidal-api`.
 
 ## Desarrollo y análisis ABAP
 
