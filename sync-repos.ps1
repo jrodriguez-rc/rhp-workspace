@@ -9,17 +9,29 @@
     - Distingue los repositorios que han traído commits nuevos (con el rango y el número de
       commits) de los que ya estaban al día; en pantalla solo se listan los que cambian.
     - Añade al .gitignore cualquier repositorio que todavía no esté.
+    - Clona con el mismo protocolo (SSH o HTTPS) que el remoto `origin` del workspace, salvo que
+      se indique -Ssh o -Https. Las URL de repos.txt están en SSH; con HTTPS se convierten.
+      Los repositorios ya clonados se actualizan con su propio remoto, sea cual sea.
 
 .PARAMETER CloneOnly
     Solo clona los repositorios que falten, sin actualizar los existentes.
 
+.PARAMETER Ssh
+    Clona los repositorios que falten por SSH.
+
+.PARAMETER Https
+    Clona los repositorios que falten por HTTPS.
+
 .EXAMPLE
     .\sync-repos.ps1
     .\sync-repos.ps1 -CloneOnly
+    .\sync-repos.ps1 -Https
 #>
 [CmdletBinding()]
 param(
-    [switch]$CloneOnly
+    [switch]$CloneOnly,
+    [switch]$Ssh,
+    [switch]$Https
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,6 +45,25 @@ $updated = [System.Collections.Generic.List[string]]::new()
 $upToDate = [System.Collections.Generic.List[string]]::new()
 $skipped = [System.Collections.Generic.List[string]]::new()
 $failed  = [System.Collections.Generic.List[string]]::new()
+
+if ($Ssh -and $Https) { throw 'Indica solo uno de -Ssh o -Https.' }
+if ($Https) {
+    $Protocol = 'https'
+} elseif ($Ssh) {
+    $Protocol = 'ssh'
+} else {
+    # Con $ErrorActionPreference = 'Stop', Windows PowerShell convierte el stderr de git en error.
+    $originUrl = try { git -C $Root remote get-url origin 2>$null } catch { $null }
+    $Protocol = if ("$originUrl" -like 'https://*') { 'https' } else { 'ssh' }
+}
+
+# Convierte git@host:ruta en https://host/ruta si se clona por HTTPS.
+function Get-CloneUrl([string]$Url) {
+    if ($Protocol -eq 'https' -and $Url -match '^git@([^:]+):(.+)$') {
+        return "https://$($Matches[1])/$($Matches[2])"
+    }
+    return $Url
+}
 
 $ignored = @()
 if (Test-Path $GitIgnore) {
@@ -62,8 +93,8 @@ foreach ($line in Get-Content $Master) {
             Write-Host "[error] $dir existe pero no es un repositorio git" -ForegroundColor Red
             $failed.Add($dir); continue
         }
-        Write-Host "[clone] $dir" -ForegroundColor Cyan
-        git clone -q -c core.longpaths=true $url $path
+        Write-Host "[clone] $dir ($Protocol)" -ForegroundColor Cyan
+        git clone -q -c core.longpaths=true (Get-CloneUrl $url) $path
         if ($LASTEXITCODE -eq 0) { $cloned.Add($dir) } else { $failed.Add($dir) }
         continue
     }
