@@ -11,6 +11,7 @@ rhp-abap-core                    git@github.com:RESULTO-CONSULTORIA-SL/rhp-abap-
 # Aplicaciones UI
 rhp-ui-AllergyIntolerance        git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-AllergyIntolerance.git
 rhp-ui-appointment               git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-appointment.git
+rhp-ui-careplan                  git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-careplan.git
 rhp-ui-clinicalimpression        git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-clinicalimpression.git
 rhp-ui-clinicaloverview          git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-clinicaloverview.git
 rhp-ui-condition                 git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-condition.git

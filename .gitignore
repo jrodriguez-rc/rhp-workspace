@@ -4,6 +4,7 @@
 # Cloned rhp-ui-* repositories
 rhp-ui-AllergyIntolerance/
 rhp-ui-appointment/
+rhp-ui-careplan/
 rhp-ui-clinicalimpression/
 rhp-ui-clinicaloverview/
 rhp-ui-condition/
