@@ -22,6 +22,9 @@ para sincronizarlos; el código vive en los subdirectorios.
 - Grupos de repositorios:
   - `rhp-docs-development-guide` — guías de desarrollo (Markdown, sin código).
   - `rhp-abap-core` — backend ABAP de `/RHP/CORE`, serializado con abapGit (`objects/`, `tabledata/`).
+    **No se commitea código ABAP en este repositorio**: se actualiza únicamente al liberar una
+    orden de transporte. Los cambios ABAP se hacen en el sistema SAP, dentro de una orden; al
+    terminar, no hay nada que commitear ni que proponer commitear en `rhp-abap-core`.
   - `rhp-ui-*` — aplicaciones UI5/Fiori, una por recurso clínico.
 - Para añadir o quitar un repositorio del proyecto, edita `repos.txt` y ejecuta
   `./sync-repos.sh` (o `sync-repos.ps1`); ver [`README.md`](README.md).
