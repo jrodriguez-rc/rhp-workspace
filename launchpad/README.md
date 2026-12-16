@@ -28,6 +28,18 @@ defínelos en las variables de entorno `FIORI_TOOLS_USER` y `FIORI_TOOLS_PASSWOR
 No hace falta ejecutar `npm install` en cada aplicación: el launchpad sirve sus ficheros
 directamente desde `webapp/`.
 
+## Acceso desde otros equipos
+
+`npm start` acepta conexiones remotas (`--accept-remote-connections`): desde otro equipo de la red, abre
+`http://<IP de este equipo>:8080/flp.html?sap-ui-xx-viewCache=false#Shell-home`. `npm run start-mock`
+solo acepta conexiones locales.
+
+Cualquiera que esté en la misma red puede llegar al backend a través del proxy:
+
+- Si defines `FIORI_TOOLS_USER` y `FIORI_TOOLS_PASSWORD`, los demás entran en SAP con tu usuario. No
+  las uses en redes en las que no confíes.
+- La conexión es HTTP: el usuario y la contraseña que se tecleen en el otro equipo viajan sin cifrar.
+
 ## Cómo funciona
 
 [`generate.js`](generate.js) lee [`repos.txt`](../repos.txt) y el `manifest.json` de cada

@@ -5,7 +5,7 @@
   "description": "Launchpad Fiori local con todas las aplicaciones rhp-ui-* del workspace",
   "scripts": {
     "generate": "node generate.js",
-    "start": "node generate.js && fiori run --config ./ui5.yaml --open \"flp.html?sap-ui-xx-viewCache=false#Shell-home\"",
+    "start": "node generate.js && fiori run --config ./ui5.yaml --accept-remote-connections --open \"flp.html?sap-ui-xx-viewCache=false#Shell-home\"",
     "start-mock": "node generate.js && fiori run --config ./ui5-mock.yaml --open \"flp.html?sap-ui-xx-viewCache=false#Shell-home\""
   },
   "devDependencies": {
