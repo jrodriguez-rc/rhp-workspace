@@ -14,6 +14,7 @@ Este repositorio **no contiene el código** de los proyectos: solo el maestro de
 | [`launchpad/`](launchpad/) | Launchpad Fiori local con todas las aplicaciones `rhp-ui-*`; ver su [`README.md`](launchpad/README.md). |
 | [`vidal-docs/`](vidal-docs/) | Documentación de las APIs de ViDAL Vademecum en PDF; ver [Documentación de ViDAL Vademecum](#documentación-de-vidal-vademecum). |
 | [`AGENTS.md`](AGENTS.md) | Instrucciones para agentes de IA al trabajar en el workspace. |
+| [`.mcp.json`](.mcp.json) | Servidores MCP del proyecto para agentes de IA: `sap-docs`, para consultar documentación de SAP (ABAP y UI5). |
 | [`.gitignore`](.gitignore) | Excluye los repositorios clonados y el fichero `.env`. |
 
 ## Requisitos

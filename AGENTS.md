@@ -10,8 +10,8 @@ para sincronizarlos; el código vive en los subdirectorios.
   historial, y está excluido en el `.gitignore` del workspace. Los cambios en su código se
   commitean **dentro de ese repositorio**, nunca en el raíz.
 - El repositorio raíz solo versiona `repos.txt`, los scripts `sync-repos.*`, el `README.md`,
-  este fichero, el `.gitignore`, el launchpad local (`launchpad/`) y la documentación de ViDAL
-  Vademecum (`vidal-docs/`).
+  este fichero, el `.gitignore`, la configuración de servidores MCP ([`.mcp.json`](.mcp.json)), el
+  launchpad local (`launchpad/`) y la documentación de ViDAL Vademecum (`vidal-docs/`).
 - [`vidal-docs/`](vidal-docs/) **no es un repositorio**: es un directorio del raíz con la
   documentación en PDF de las APIs de ViDAL Vademecum. No figura en `repos.txt` y sus cambios se
   commitean en el repositorio raíz. Ver [Integración con ViDAL Vademecum](#integración-con-vidal-vademecum).
@@ -40,6 +40,30 @@ para sincronizarlos; el código vive en los subdirectorios.
   adelantado: solo llega cuando se lee un fichero de ese repositorio. Si la tarea cae en un
   repositorio con `AGENTS.md`, **léelo explícitamente antes de empezar** y aplica sus reglas
   dentro de ese repositorio.
+
+## Documentación de SAP (MCP `sap-docs`)
+
+[`.mcp.json`](.mcp.json) configura el servidor MCP `sap-docs`, que busca en la documentación de SAP.
+**Úsalo para consultar dudas de ABAP y UI5** (sintaxis, RAP, CDS, APIs, controles, anotaciones de
+Fiori elements) en lugar de responder de memoria:
+
+| Herramienta | Úsala para |
+|---|---|
+| `search` → `fetch` | Punto de partida para ABAP y UI5: `search` localiza los documentos y `fetch` lee el contenido completo a partir de su `id`. |
+| `sap_search_objects`, `sap_get_object_details` | Saber si un objeto SAP está liberado y cuál es su sucesor. |
+| `abap_feature_matrix` | Saber desde qué release existe una característica de ABAP. |
+| `ui5_version_diff` | Novedades, correcciones y deprecaciones entre dos versiones de UI5. |
+| `sap_community_search` | Errores concretos y soluciones prácticas, si `search` no basta. |
+
+- Escribe las consultas **en inglés**: la documentación indexada está casi toda en ese idioma.
+- RHP es ABAP Cloud sobre S/4HANA Cloud Private Edition: usa `abapFlavor: "cloud"` en las búsquedas
+  de lenguaje ABAP y `system_type: "private_cloud"` en las de objetos (por defecto es `public_cloud`).
+- En UI5, comprueba que lo que encuentres existe en la `minUI5Version` del `manifest.json` de la
+  aplicación; no todas usan la misma.
+- Para ABAP, complementa a las guías de `rhp-docs-development-guide`, no las sustituye: ver
+  [Desarrollo y análisis ABAP](#desarrollo-y-análisis-abap).
+- Es un servidor público de terceros, no de SAP: no incluyas en las consultas código de RHP,
+  credenciales ni datos de pacientes o clientes.
 
 ## Integración con ViDAL Vademecum
 
