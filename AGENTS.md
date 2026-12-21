@@ -11,7 +11,11 @@ para sincronizarlos; el código vive en los subdirectorios.
   commitean **dentro de ese repositorio**, nunca en el raíz.
 - El repositorio raíz solo versiona `repos.txt`, los scripts `sync-repos.*`, el `README.md`,
   este fichero, el `.gitignore`, la configuración de servidores MCP ([`.mcp.json`](.mcp.json)), el
-  launchpad local (`launchpad/`) y la documentación de ViDAL Vademecum (`vidal-docs/`).
+  launchpad local (`launchpad/`), las definiciones de recursos FHIR (`fhir-resources/`) y la
+  documentación de ViDAL Vademecum (`vidal-docs/`).
+- [`fhir-resources/`](fhir-resources/) **no es un repositorio**: es un directorio del raíz con las
+  definiciones oficiales de los recursos FHIR. No figura en `repos.txt` y sus cambios se commitean
+  en el repositorio raíz. Ver [Definiciones de recursos FHIR](#definiciones-de-recursos-fhir).
 - [`vidal-docs/`](vidal-docs/) **no es un repositorio**: es un directorio del raíz con la
   documentación en PDF de las APIs de ViDAL Vademecum. No figura en `repos.txt` y sus cambios se
   commitean en el repositorio raíz. Ver [Integración con ViDAL Vademecum](#integración-con-vidal-vademecum).
@@ -64,6 +68,32 @@ Fiori elements) en lugar de responder de memoria:
   [Desarrollo y análisis ABAP](#desarrollo-y-análisis-abap).
 - Es un servidor público de terceros, no de SAP: no incluyas en las consultas código de RHP,
   credenciales ni datos de pacientes o clientes.
+
+## Definiciones de recursos FHIR
+
+Los recursos clínicos de RHP modelan recursos de HL7 FHIR. [`fhir-resources/`](fhir-resources/)
+contiene las `StructureDefinition` oficiales de **FHIR R5 (5.0.0)**, un fichero
+`<recurso>.profile.json` por recurso y tipo de dato (`careplan.profile.json`,
+`address.profile.json`, `codeableconcept.profile.json`…).
+
+**Antes de desarrollar, revisar o analizar un recurso o una entidad que lo represente** (tablas,
+CDS, BDEF, entidades hijas, aplicaciones `rhp-ui-*`), toma como referencia su definición en
+`fhir-resources/` en lugar de deducir la estructura de memoria:
+
+- `snapshot.element` es la definición completa: cada elemento con su `path`, cardinalidad
+  (`min`/`max`), tipo (`type`), descripción (`short`, `definition`) y, si es codificado, su
+  `binding` (fuerza y `valueSet`). Usa ese orden de elementos como orden de los campos.
+- Los tipos de dato (`Address`, `Identifier`, `Period`, `CodeableConcept`…) tienen su propio
+  fichero: consúltalo al construir las entidades hijas que los representan.
+- Los ficheros son grandes (hasta varios MB): no los leas enteros. Extrae solo lo necesario, por
+  ejemplo los `path`, cardinalidades y tipos de `snapshot.element`:
+
+  ```bash
+  node -e 'require("./fhir-resources/careplan.profile.json").snapshot.element.forEach(e=>console.log(e.path,e.min+".."+e.max,(e.type||[]).map(t=>t.code).join("|")))'
+  ```
+
+- Si una entidad de RHP se aparta de la definición FHIR (elementos omitidos, cardinalidad
+  distinta), debe ser una decisión explícita: señálala en lugar de darla por buena.
 
 ## Integración con ViDAL Vademecum
 
