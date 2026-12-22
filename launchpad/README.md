@@ -57,8 +57,8 @@ Cualquiera que esté en la misma red puede llegar al backend a través del proxy
 - Las aplicaciones en TypeScript se transpilan al vuelo con
   [`lib/ts-transpile-middleware.js`](lib/ts-transpile-middleware.js), que usa los mismos presets de
   Babel que `ui5-tooling-transpile`.
-- Todas las aplicaciones comparten una sola versión de UI5 (`UI5_VERSION` en `generate.js`). Tiene
-  que ser igual o mayor que la `minUI5Version` más alta de las aplicaciones.
+- Todas las aplicaciones comparten una sola versión de UI5 (`UI5_VERSION` en `generate.js`), la
+  misma que usa el backend. Si el backend cambia de versión, actualízala.
 
 ## Avisos del generador
 

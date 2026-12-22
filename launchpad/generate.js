@@ -14,7 +14,7 @@ const path = require("path");
 const yaml = require("js-yaml");
 
 // --- Configuración común -----------------------------------------------------
-const UI5_VERSION = "1.146.0"; // >= mayor minUI5Version de las aplicaciones
+const UI5_VERSION = "1.136.21"; // la misma versión que el backend
 const UI5_CDN = "https://ui5.sap.com";
 const BACKEND_URL = "https://rstls4h.resultoconsultoria.com:44300";
 // ws: reenvía también los WebSocket (canal APC /sap/bc/apc/sap/odata de los side-effects
