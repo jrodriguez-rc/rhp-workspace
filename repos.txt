@@ -26,9 +26,7 @@ rhp-ui-episodeofcare             git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-ep
 rhp-ui-findingprivategroup       git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-findingprivategroup.git
 rhp-ui-flag                      git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-flag.git
 rhp-ui-injuryreport              git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-injuryreport.git
-rhp-ui-locationmaintenance       git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-locationmaintenance.git
 rhp-ui-managediagnosticreport    git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-managediagnosticreport.git
-rhp-ui-manageservicerequest      git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-manageservicerequest.git
 rhp-ui-medicationadmin           git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-medicationadmin.git
 rhp-ui-medicationdispense        git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-medicationdispense.git
 rhp-ui-medicationrequest         git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-medicationrequest.git
@@ -40,7 +38,6 @@ rhp-ui-practitioner              git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-pr
 rhp-ui-procedure                 git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-procedure.git
 rhp-ui-questionnaireresponse     git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-questionnaireresponse.git
 rhp-ui-requestorchestration      git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-requestorchestration.git
-rhp-ui-requisition               git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-requisition.git
 rhp-ui-schedule                  git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-schedule.git
 rhp-ui-scheduleadvanceapp        git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-scheduleadvanceapp.git
 rhp-ui-schedulecalendar          git@github.com:RESULTO-CONSULTORIA-SL/rhp-ui-schedulecalendar.git

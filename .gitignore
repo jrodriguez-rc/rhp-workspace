@@ -19,9 +19,7 @@ rhp-ui-episodeofcare/
 rhp-ui-findingprivategroup/
 rhp-ui-flag/
 rhp-ui-injuryreport/
-rhp-ui-locationmaintenance/
 rhp-ui-managediagnosticreport/
-rhp-ui-manageservicerequest/
 rhp-ui-medicationadmin/
 rhp-ui-medicationdispense/
 rhp-ui-medicationrequest/
@@ -33,7 +31,6 @@ rhp-ui-practitioner/
 rhp-ui-procedure/
 rhp-ui-questionnaireresponse/
 rhp-ui-requestorchestration/
-rhp-ui-requisition/
 rhp-ui-schedule/
 rhp-ui-scheduleadvanceapp/
 rhp-ui-schedulecalendar/
