@@ -60,8 +60,9 @@ Fiori elements) en lugar de responder de memoria:
 | `sap_community_search` | Errores concretos y soluciones prácticas, si `search` no basta. |
 
 - Escribe las consultas **en inglés**: la documentación indexada está casi toda en ese idioma.
-- RHP es ABAP Cloud sobre S/4HANA Cloud Private Edition: usa `abapFlavor: "cloud"` en las búsquedas
-  de lenguaje ABAP y `system_type: "private_cloud"` en las de objetos (por defecto es `public_cloud`).
+- RHP es ABAP Cloud sobre S/4HANA 2025, Cloud Private Edition y on-premise: usa `abapFlavor: "cloud"`
+  en las búsquedas de lenguaje ABAP y `system_type: "private_cloud"` en las de objetos (por defecto es
+  `public_cloud`). Vale para las dos ediciones: SAP publica una sola lista de APIs liberadas para ambas.
 - En UI5, comprueba que lo que encuentres existe en la `minUI5Version` del `manifest.json` de la
   aplicación; no todas usan la misma.
 - Para ABAP, complementa a las guías de `rhp-docs-development-guide`, no las sustituye: ver
