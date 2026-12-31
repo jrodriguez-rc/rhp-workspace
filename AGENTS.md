@@ -154,3 +154,17 @@ código de `rhp-abap-core` como al trabajo directo contra el sistema SAP.
 
 Antes de leer las guías, asegúrate de que el repositorio está al día (`git -C
 rhp-docs-development-guide pull --ff-only`, o `./sync-repos.sh`).
+
+### Órdenes de transporte
+
+El MCP `rhp` se conecta a SAP con el usuario `GOLIARDO`, así que la orden que crea y su tarea quedan
+a nombre de ese usuario. **La orden debe quedar a nombre de `JRODRIGUEZ`**, para que pueda
+localizarla, **y la tarea a nombre de `GOLIARDO`**. Justo después de crear una orden:
+
+1. Reasigna solo la orden: `SAPTransport(action="reassign", id="<orden>", owner="JRODRIGUEZ")`, sin
+   `recursive`, que cambiaría también el propietario de la tarea.
+2. Comprueba con `SAPTransport(action="get", id="<orden>")` que la orden es de `JRODRIGUEZ` y la
+   tarea de `GOLIARDO`. Si no es así, corrígelo antes de asignar objetos a la orden.
+
+`SAPTransport(action="list")` solo muestra por defecto las órdenes del usuario del MCP: para
+encontrar las ya reasignadas, usa `user="JRODRIGUEZ"`.
